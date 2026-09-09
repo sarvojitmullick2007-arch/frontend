@@ -63,12 +63,13 @@ const Login = () => {
       return;
     }
 
-    // Success State -> Redirect to Add Project page
-    setAuthAlert({ message: "Authentication successful! Redirecting to Project Management Workspace...", isError: false });
+    // Success State -> Redirect to Home page
+    setAuthAlert({ message: "Authentication successful! Redirecting to Home Page...", isError: false });
     setIsSubmitting(true);
+    localStorage.setItem('nivara_auth', 'true');
 
     setTimeout(() => {
-      navigate('/add-project');
+      navigate('/');
     }, 1200);
   };
 
@@ -79,6 +80,13 @@ const Login = () => {
     } else {
       setAuthAlert({ message: "Please enter your official username or email above, then click Forgot Password.", isError: true });
     }
+  };
+
+  const handleAutoFillDemo = () => {
+    setUsername('admin@nivara.gov.in');
+    setPassword('nivara2026');
+    setCaptchaInputVal(captchaCode);
+    setAuthAlert({ message: 'Demo credentials auto-filled! Click Sign In to enter.', isError: false });
   };
 
   return (
@@ -157,6 +165,24 @@ const Login = () => {
               <p className="card-subtitle">Sign in to manage projects and stream predictive analytics</p>
             </div>
 
+            {/* Quick Demo Credentials Box */}
+            <div style={{ background: '#f0f9ff', border: '1px solid #bae6fd', borderRadius: '10px', padding: '12px 14px', marginBottom: '16px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                <strong style={{ fontSize: '12.5px', color: '#0369a1' }}>Demo Access Credentials</strong>
+                <button
+                  type="button"
+                  onClick={handleAutoFillDemo}
+                  style={{ background: '#0284c7', color: '#ffffff', border: 'none', borderRadius: '6px', padding: '4px 10px', fontSize: '11.5px', fontWeight: '700', cursor: 'pointer' }}
+                >
+                  Auto-fill Demo &rarr;
+                </button>
+              </div>
+              <p style={{ fontSize: '12px', color: '#334155', margin: 0 }}>
+                <strong>Username:</strong> <code style={{ background: '#e0f2fe', padding: '2px 6px', borderRadius: '4px', color: '#0369a1' }}>admin@nivara.gov.in</code><br/>
+                <strong>Password:</strong> <code style={{ background: '#e0f2fe', padding: '2px 6px', borderRadius: '4px', color: '#0369a1' }}>nivara2026</code>
+              </p>
+            </div>
+
             {/* Alert / Toast Message */}
             {authAlert && (
               <div className={`auth-alert show ${authAlert.isError ? 'error' : 'success'}`} role="alert">
@@ -173,12 +199,6 @@ const Login = () => {
                   Username or Official Email <span className="req">*</span>
                 </label>
                 <div className="input-wrapper">
-                  <span className="input-icon">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                      <circle cx="12" cy="7" r="4" />
-                    </svg>
-                  </span>
                   <input
                     type="text"
                     id="username"
@@ -201,12 +221,6 @@ const Login = () => {
                   <a href="#" className="forgot-link" onClick={handleForgotPassword}>Forgot Password?</a>
                 </div>
                 <div className="input-wrapper">
-                  <span className="input-icon">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                    </svg>
-                  </span>
                   <input
                     type={showPassword ? "text" : "password"}
                     id="password"
@@ -277,12 +291,6 @@ const Login = () => {
                 </div>
 
                 <div className="input-wrapper">
-                  <span className="input-icon">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="9 11 12 14 22 4" />
-                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-                    </svg>
-                  </span>
                   <input
                     type="text"
                     id="captcha-input"
