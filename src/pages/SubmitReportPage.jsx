@@ -116,20 +116,7 @@ const SubmitReportPage = () => {
         remarks
       };
 
-      const response = await fetch(`http://localhost:5002/api/reports`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('nivara_token')}`
-        },
-        body: JSON.stringify(payload),
-        credentials: 'include'
-      });
-
-      const json = await response.json();
-      if (!response.ok) {
-        throw new Error(json.message || 'Report submission rejected by server');
-      }
+      await reportApi.submitMonthlyReport(payload);
 
       setAlertStatus({
         message: 'Monthly Progress Report submitted successfully! Automated risk engine updated.',
